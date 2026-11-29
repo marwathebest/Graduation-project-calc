@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر أفكار التخرج</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/*
+VOICE: حماس وتشجيع، بلهجة الطالبات، جمل قصيرة
+IDEA: مختبر أفكار؛ آلة شرارة تدوّر وتطلع فكرة، وبعدها الفكرة تمر على محطات تقويها
+PICTURE: آلة الشرارة بثلاث بكرات كبيرة في أعلى الصفحة
+COLOUR and TYPE: نيلي عميق مع أصفر الفكرة وورق دافي؛ Readex Pro للعناوين وTajawal للنص
+LAYOUT: عمود واحد بعرض ٩٦٠، أقسام مرقمة بالمحطات، بطاقات طلبات بزر نسخ
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8EA,#14162B);--panel:light-dark(#FFFFFF,#1D2140);--ink:light-dark(#1B1F45,#EEF0FF);--mute:light-dark(#5E6386,#A9AECF);
+--indigo:#2B3FA0;--indigo2:light-dark(#E6E9FA,#283063);--sun:#FFC93C;--sun2:light-dark(#FFF1C7,#4A3F17);--coral:#F0614A;--line:light-dark(#ECE3CF,#2E3462);--ok:#1E9E5A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Tajawal',Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:var(--indigo);color:#fff;padding:clamp(28px,5vw,56px) 0 clamp(36px,6vw,72px)}
+h1,h2,h3{font-family:'Readex Pro','Tajawal',sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px);margin-bottom:10px}
+header p{margin:0;color:#D6DBFF;max-width:640px}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.step{display:inline-block;background:var(--sun);color:#1B1F45;font:700 14px 'Readex Pro';border-radius:999px;padding:3px 12px;margin-bottom:10px}
+section{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line)}
+.lead{color:var(--mute);margin:0 0 20px}
+/* spark machine */
+.machine{background:#1B1F45;border-radius:22px;padding:clamp(16px,3vw,28px);margin-top:-34px;box-shadow:0 20px 50px rgba(27,31,69,.28);position:relative}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reel{background:var(--sun2);border-radius:14px;height:138px;overflow:hidden;position:relative;border:3px solid var(--sun)}
+.reel small{position:absolute;top:8px;right:12px;font-weight:700;color:var(--mute);font-size:13px;z-index:1}
+.strip{position:absolute;inset:0;display:flex;flex-direction:column}
+.strip div{height:132px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 10px 6px;font:700 clamp(15px,2.4vw,20px)/1.3 'Readex Pro';color:var(--ink)}
+.spin .strip{animation:roll .12s linear infinite}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(-132px)}}
+.spark{color:#fff;font:500 clamp(18px,2.8vw,23px)/1.5 'Readex Pro';margin:18px 4px 14px;min-height:2.4em}
+.spark b{color:var(--sun)}
+.mrow{display:flex;flex-wrap:wrap;gap:10px}
+button{font:700 17px 'Tajawal',sans-serif;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;padding:10px 18px;transition:transform .12s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid var(--coral);outline-offset:2px}
+.big{background:var(--sun);border-color:var(--sun);color:#1B1F45;font-size:19px;flex:1 1 200px}
+.ghost{background:transparent;border-color:#4A5190;color:#fff;flex:1 1 160px}
+/* form */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;font:16px 'Tajawal',sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;font-weight:500;padding:8px 14px}
+.chips button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+/* prompts */
+.cards{display:grid;gap:14px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{font-size:20px;margin-bottom:2px}
+.card .tool{color:var(--indigo);font-weight:700;font-size:15px;margin-bottom:10px}
+:root[data-theme=dark] .card .tool{color:#A9B6FF}
+.card pre{white-space:pre-wrap;font:16px/1.7 'Tajawal',sans-serif;background:var(--indigo2);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.card pre mark{background:var(--sun2);color:inherit;border-radius:4px;padding:0 3px}
+.copy{min-height:44px;font-size:15px}
+.copy.done{background:var(--ok);border-color:var(--ok);color:#fff}
+/* scorecard */
+.crit{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:6px 18px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.crit p{margin:0;font-weight:700}.crit small{display:block;color:var(--mute);font-weight:400}
+.dots{display:flex;gap:6px;direction:ltr}
+.dots button{flex:1;min-height:44px;padding:0;font-size:16px}
+.dots button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1B1F45}
+.result{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;margin-top:24px;background:var(--panel);border-radius:18px;padding:20px;border:2px solid var(--line)}
+.gauge{position:relative;width:200px;height:120px}
+.gauge svg{width:200px;height:120px}
+.gauge .num{position:absolute;inset:auto 0 0 0;text-align:center;font:700 44px/1 'Readex Pro'}
+.verdict{font:700 22px 'Readex Pro';margin-bottom:6px}
+.tips{margin:8px 0 0;padding-inline-start:20px}
+.tips li{margin-bottom:6px}
+/* pitch */
+.pitch{background:var(--indigo);color:#fff;border-radius:18px;padding:22px 24px;font:500 clamp(19px,3vw,24px)/1.6 'Readex Pro';margin:18px 0 12px}
+.pitch b{color:var(--sun)}
+footer{padding:28px 0 48px;color:var(--mute);font-size:15px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#1B1F45;color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;transition:transform .3s}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:640px){.strip div{font-size:15px;padding:22px 6px 4px}.reel{height:116px}.grid{grid-template-columns:1fr}.crit{grid-template-columns:1fr}.result{grid-template-columns:1fr;justify-items:center;text-align:center}.reel,.strip div{height:110px}@keyframes roll{to{transform:translateY(-110px)}}}
+@media(prefers-reduced-motion:reduce){.spin .strip{animation:none}button,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="step">ورشة الذكاء الاصطناعي · ١ و٢ ديسمبر</span>
+<h1>مختبر أفكار مشاريع التخرج</h1>
+<p>دوّري آلة الشرارة، اختاري فكرتك، وخلي أدوات الذكاء الاصطناعي تقويها محطة محطة لين تطلعين بمشروع يرفع الراس.</p>
+</div></header>
+
+<div class="wrap">
+<div class="machine" aria-label="آلة الشرارة">
+<div class="reels">
+<div class="reel" id="r0"><small>لمين؟</small><div class="strip"></div></div>
+<div class="reel" id="r1"><small>في وش؟</small><div class="strip"></div></div>
+<div class="reel" id="r2"><small>بأي تقنية؟</small><div class="strip"></div></div>
+</div>
+<p class="spark" id="spark" aria-live="polite">اضغطي «دوّري» وشوفي وش تطلع لك الشرارة.</p>
+<div class="mrow"><button type="button" class="big" id="spin">دوّري</button><button type="button" class="ghost" id="take" disabled>اعتمدي الشرارة وكمّلي</button></div>
+</div>
+
+<section id="s1">
+<span class="step">المحطة ١</span>
+<h2>عرّفي فكرتك</h2>
+<p class="lead">عبيها من الشرارة أو بكلامك. كل اللي تكتبينه يدخل تلقائيًا في الطلبات تحت.</p>
+<div class="grid">
+<div class="full"><label>التخصص</label><div class="chips" id="track"><button type="button" data-v="برمجة وتطوير ويب" aria-pressed="true">برمجة وتطوير ويب</button><button type="button" data-v="دعم فني" aria-pressed="false">دعم فني</button></div></div>
+<div><label for="who">الفئة اللي تخدمينها</label><input type="text" id="who" placeholder="مثلًا: كبار السن"></div>
+<div><label for="field">المجال</label><input type="text" id="field" placeholder="مثلًا: مواعيد المستشفيات"></div>
+<div class="full"><label for="prob">وش المشكلة اللي تعانيها هالفئة؟</label><textarea id="prob" placeholder="مثلًا: ينسون مواعيدهم ويضيعون في تطبيقات الحجز المعقدة"></textarea></div>
+<div class="full"><label for="idea">فكرتك بجملة</label><input type="text" id="idea" placeholder="مثلًا: تطبيق صوتي يذكّر بالمواعيد ويحجز بأمر صوتي"></div>
+</div>
+</section>
+
+<section id="s2">
+<span class="step">المحطة ٢</span>
+<h2>ستة طلبات جاهزة تقوي فكرتك</h2>
+<p class="lead">انسخي كل طلب والصقيه في الأداة المكتوبة فوقه، بالترتيب.</p>
+<div class="cards" id="cards"></div>
+</section>
+
+<section id="s3">
+<span class="step">المحطة ٣</span>
+<h2>قيّمي فكرتك بصراحة</h2>
+<p class="lead">من ١ إلى ٥. أقل نقطتين يطلع لك تحتهم وش تسوين عشان ترفعينهم.</p>
+<div id="crits"></div>
+<div class="result">
+<div class="gauge"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="var(--line)" stroke-width="18" stroke-linecap="round"/><path id="arc" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="var(--sun)" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><div class="num" id="num">0</div></div>
+<div><p class="verdict" id="verdict"></p><ul class="tips" id="tips"></ul></div>
+</div>
+</section>
+
+<section id="s4" style="border:0">
+<span class="step">المحطة ٤</span>
+<h2>جملة العرض: فكرتك في ١٠ ثواني</h2>
+<p class="lead">هذي الجملة تفتحين فيها العرض والبوستر والمناقشة.</p>
+<div class="grid">
+<div><label for="name">اسم المشروع</label><input type="text" id="name" placeholder="مثلًا: موعدي"></div>
+<div><label for="alt">وش يستخدمون الحين بداله؟</label><input type="text" id="alt" placeholder="مثلًا: الاتصال بالمستشفى"></div>
+</div>
+<div class="pitch" id="pitch"></div>
+<button type="button" class="copy" id="cpitch">انسخي الجملة</button>
+</section>
+</div>
+<footer>كل الطلبات تنفع في ChatGPT وClaude وGemini. واللي تكتبينه ينحفظ على جهازك بس.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R = [
+ ['كبار السن','ذوي الإعاقة البصرية','طلاب الجامعات','الأمهات الجدد','حجاج ومعتمرين','أصحاب المتاجر الصغيرة','موظفي الدعم الفني','المرضى المزمنين','الأسر المنتجة','السياح'],
+ ['مواعيد المستشفيات','التنقل في المدينة','إدارة المصاريف','الحج والعمرة','التعلم والمذاكرة','تذاكر الأعطال التقنية','الاستدامة وتقليل الهدر','الأمن السيبراني','التطوع','التسوق المحلي'],
+ ['مساعد ذكاء اصطناعي','تعرّف على الصور','أوامر صوتية','شات بوت عربي','لوحة بيانات وتحليل','تنبيهات ذكية','واقع معزز AR','حساسات IoT','توصيات ذكية','قراءة المستندات OCR']
+];
+const KEY = 'idealab-v1';
+let st = {track:'برمجة وتطوير ويب', who:'', field:'', prob:'', idea:'', name:'', alt:'', scores:[3,3,3,3,3,3], pick:[0,0,0]};
+try{ Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+
+function fillReels(){ R.forEach((list, r) => { $('#r' + r + ' .strip').innerHTML = [...list, list[0]].map(x => '<div>' + esc(x) + '</div>').join(''); }); }
+function setReel(r, k){ const s = $('#r' + r + ' .strip'); s.style.transform = 'translateY(-' + (k * s.firstElementChild.offsetHeight) + 'px)'; }
+function sparkText(){ const [a, b, c] = st.pick; return 'مشروع يستخدم <b>' + esc(R[2][c]) + '</b> لمساعدة <b>' + esc(R[0][a]) + '</b> في <b>' + esc(R[1][b]) + '</b>'; }
+let spinning = false;
+$('#spin').onclick = () => {
+  if(spinning) return; spinning = true; $('#take').disabled = true;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  st.pick = R.map(l => Math.floor(Math.random() * l.length));
+  [0, 1, 2].forEach(r => { $('#r' + r).classList.add('spin'); $('#r' + r + ' .strip').style.transform = ''; });
+  [0, 1, 2].forEach(r => setTimeout(() => {
+    $('#r' + r).classList.remove('spin'); setReel(r, st.pick[r]);
+    if(r === 2){ $('#spark').innerHTML = sparkText(); spinning = false; $('#take').disabled = false; save(); }
+  }, reduce ? 0 : 600 + r * 450));
+};
+$('#take').onclick = () => {
+  const [a, b, c] = st.pick;
+  st.who = R[0][a]; st.field = R[1][b];
+  st.idea = 'مشروع يستخدم ' + R[2][c] + ' لمساعدة ' + R[0][a] + ' في ' + R[1][b];
+  ['who', 'field', 'idea'].forEach(k => $('#' + k).value = st[k]);
+  save(); render(); $('#prob').focus(); $('#s1').scrollIntoView({behavior: 'smooth'});
+  toast('تم! اكتبي المشكلة بكلامك');
+};
+
+const v = k => st[k].trim();
+const ph = (k, d) => v(k) ? '<mark>' + esc(v(k)) + '</mark>' : '<mark>[' + d + ']</mark>';
+const PROMPTS = [
+ {h:'١. وسّعي الفكرة', tool:'ChatGPT أو Claude', p:() => 'أنا طالبة ' + ph('track','التخصص') + ' وأدور فكرة مشروع تخرج لخدمة ' + ph('who','الفئة') + ' في مجال ' + ph('field','المجال') + '. المشكلة: ' + ph('prob','المشكلة') + '.\nاقترح ١٠ أفكار مختلفة. لكل فكرة: الاسم، الميزة اللي تميزها، وتقدير صعوبتها من ١ إلى ٥ لفريق من ٣ طالبات خلال فصل واحد.'},
+ {h:'٢. تحدّي فكرتك', tool:'Claude', p:() => 'فكرتي: ' + ph('idea','الفكرة') + '.\nتصرف كمستثمر صعب الإقناع. اعطني أقوى ٥ أسباب ممكن تفشل فيها الفكرة، ولكل سبب اقترح تعديل يحلها.'},
+ {h:'٣. دوري على الحلول الموجودة', tool:'Perplexity', p:() => 'وش التطبيقات أو الأنظمة الموجودة في السعودية والعالم اللي تحل هالمشكلة: ' + ph('prob','المشكلة') + ' لـ ' + ph('who','الفئة') + '؟ اعرضها في جدول مع الرابط، ووش الناقص فيها.'},
+ {h:'٤. حددي النسخة الأولى', tool:'ChatGPT أو Claude', p:() => 'فكرتي: ' + ph('idea','الفكرة') + '.\nحدد أهم ٥ ميزات للنسخة الأولى نقدر نسويها في ' + (st.track === 'دعم فني' ? 'بيئة تجريبية أو مختبر' : 'تطبيق ويب') + ' خلال ١٠ أسابيع، والميزات اللي نأجلها، واقترح التقنيات المناسبة.'},
+ {h:'٥. اربطيها بالأثر ورؤية ٢٠٣٠', tool:'Claude أو Gemini', p:() => 'فكرتي: ' + ph('idea','الفكرة') + ' لخدمة ' + ph('who','الفئة') + '.\nوش الأثر المتوقع على الناس؟ وكيف أقيسه بأرقام بسيطة؟ ووش الأهداف أو البرامج في رؤية السعودية ٢٠٣٠ اللي ترتبط فيها، مع المصدر؟'},
+ {h:'٦. جهزي نفسك للجنة', tool:'ChatGPT أو Claude', p:() => 'تقمص دور لجنة مناقشة مشاريع تخرج صارمة. مشروعنا: ' + ph('idea','الفكرة') + '.\nاسألني ١٠ أسئلة صعبة، سؤال سؤال، وبعد كل جواب قيّمه وقول لي كيف أحسنه.'}
+];
+function renderCards(){
+  $('#cards').innerHTML = PROMPTS.map((x, k) => '<article class="card"><h3>' + x.h + '</h3><p class="tool">في ' + x.tool + '</p><pre id="p' + k + '">' + x.p() + '</pre><button type="button" class="copy" data-k="' + k + '">انسخي الطلب</button></article>').join('');
+  document.querySelectorAll('#cards .copy').forEach(b => b.onclick = () => copy($('#p' + b.dataset.k).textContent, b));
+}
+
+const CRIT = [
+ ['المشكلة حقيقية', 'سألتي ناس من الفئة نفسها؟', 'اسألي ٥ أشخاص من الفئة عن المشكلة، وحطي كلامهم في التقرير والعرض.'],
+ ['الحل جديد', 'فيه شي يميزك عن الموجود؟', 'استخدمي طلب «دوري على الحلول الموجودة» وطلّعي الناقص فيها، وخلي هذا ميزتك.'],
+ ['ينفذ في وقت المشروع', 'يمديكم تسوونه في فصل؟', 'صغّري النسخة الأولى لـ ٣ ميزات قوية بدل ١٠ ناقصة.'],
+ ['أثره واضح', 'تقدرين تقولين وش يتغير بالأرقام؟', 'حددي رقم واحد تقيسينه، مثل «يوفر ١٠ دقايق في الحجز».'],
+ ['التقنية تخدم الفكرة', 'الذكاء الاصطناعي هنا ضروري ولا زينة؟', 'اسألي: لو شلنا التقنية، وش يخرب؟ إذا ولا شي، اختاري تقنية تحل جزء حقيقي.'],
+ ['ينعرض بديمو حي', 'تقدرين توريه للجنة يشتغل؟', 'جهزي سيناريو دقيقتين يمشي فيه مستخدم من البداية للنهاية.']
+];
+function renderCrits(){
+  $('#crits').innerHTML = CRIT.map((c, k) => '<div class="crit"><p>' + c[0] + '<small>' + c[1] + '</small></p><div class="dots" role="group" aria-label="' + c[0] + '">' + [1, 2, 3, 4, 5].map(n => '<button type="button" data-c="' + k + '" data-n="' + n + '" aria-pressed="' + (st.scores[k] === n) + '">' + n + '</button>').join('') + '</div></div>').join('');
+  document.querySelectorAll('.dots button').forEach(b => b.onclick = () => { st.scores[+b.dataset.c] = +b.dataset.n; save(); renderCrits(); score(); });
+}
+function score(){
+  const tot = Math.round(st.scores.reduce((a, b) => a + b, 0) / 30 * 100);
+  $('#num').textContent = tot; $('#arc').setAttribute('stroke-dasharray', tot + ' 100');
+  $('#verdict').textContent = tot >= 85 ? 'فكرة ترفع الراس! جاهزة للمنافسة' : tot >= 65 ? 'فكرة قوية، تحتاج لمسات' : tot >= 45 ? 'فيها شي حلو، قويها قبل ما تعتمدينها' : 'ارجعي لآلة الشرارة أو المحطة ٢';
+  const low = st.scores.map((s, k) => [s, k]).sort((a, b) => a[0] - b[0]).slice(0, 2).filter(x => x[0] < 5);
+  $('#tips').innerHTML = low.length ? low.map(([, k]) => '<li><b>' + CRIT[k][0] + ':</b> ' + CRIT[k][2] + '</li>').join('') : '<li>كل المعايير كاملة. الحين وقت التنفيذ!</li>';
+}
+function pitch(){
+  const n = v('name') || 'مشروعنا', who = v('who') || 'الفئة', idea = v('idea') || 'فكرتك', alt = v('alt') || 'الطريقة الحالية';
+  $('#pitch').innerHTML = '<b>' + esc(n) + '</b>: ' + esc(idea) + '، عشان <b>' + esc(who) + '</b> ما يحتاجون ' + esc(alt) + ' بعد اليوم.';
+}
+function render(){ renderCards(); pitch(); }
+let tt;
+function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 1800); }
+async function copy(text, btn){
+  try{ await navigator.clipboard.writeText(text); btn.classList.add('done'); btn.textContent = 'انتسخ!'; setTimeout(() => { btn.classList.remove('done'); btn.textContent = btn.id === 'cpitch' ? 'انسخي الجملة' : 'انسخي الطلب'; }, 1500); }
+  catch(e){ toast('حددي النص وانسخيه بيدك'); }
+}
+['who', 'field', 'prob', 'idea', 'name', 'alt'].forEach(k => { const el = $('#' + k); el.value = st[k]; el.addEventListener('input', () => { st[k] = el.value; save(); render(); }); });
+document.querySelectorAll('#track button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.v === st.track); b.onclick = () => { st.track = b.dataset.v; document.querySelectorAll('#track button').forEach(x => x.setAttribute('aria-pressed', x === b)); save(); render(); }; });
+$('#cpitch').onclick = () => copy($('#pitch').textContent, $('#cpitch'));
+fillReels(); st.pick.forEach((k, r) => setReel(r, k));
+addEventListener('resize', () => st.pick.forEach((k, r) => setReel(r, k)));
+renderCrits(); score(); render();
+}
+</script>
+</body>
+</html>
