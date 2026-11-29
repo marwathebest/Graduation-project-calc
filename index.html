@@ -14,8 +14,8 @@ COLOUR and TYPE: نيلي عميق مع أصفر الفكرة وورق دافي�
 LAYOUT: عمود واحد بعرض ٩٦٠، أقسام مرقمة بالمحطات، بطاقات طلبات بزر نسخ
 */
 :root{color-scheme:light dark;
---bg:light-dark(#FFF8EA,#14162B);--panel:light-dark(#FFFFFF,#1D2140);--ink:light-dark(#1B1F45,#EEF0FF);--mute:light-dark(#5E6386,#A9AECF);
---indigo:#2B3FA0;--indigo2:light-dark(#E6E9FA,#283063);--sun:#FFC93C;--sun2:light-dark(#FFF1C7,#4A3F17);--coral:#F0614A;--line:light-dark(#ECE3CF,#2E3462);--ok:#1E9E5A}
+--bg:light-dark(#F5F6FB,#12142A);--panel:light-dark(#FFFFFF,#1D2140);--ink:light-dark(#1B1F45,#EEF0FF);--mute:light-dark(#5E6386,#A9AECF);
+--indigo:#2B3FA0;--indigo2:light-dark(#E6E9FA,#283063);--sun:#F0614A;--sun2:light-dark(#FFFFFF,#262B52);--soft:#FFB4A6;--coral:#F0614A;--line:light-dark(#E1E4F2,#2E3462);--ok:#1E9E5A}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Tajawal',Tahoma,sans-serif;overflow-x:clip}
@@ -25,25 +25,25 @@ h1,h2,h3{font-family:'Readex Pro','Tajawal',sans-serif;line-height:1.15;margin:0
 h1{font-size:clamp(32px,6vw,52px);margin-bottom:10px}
 header p{margin:0;color:#D6DBFF;max-width:640px}
 h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
-.step{display:inline-block;background:var(--sun);color:#1B1F45;font:700 14px 'Readex Pro';border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.step{display:inline-block;background:var(--indigo2);color:light-dark(#2B3FA0,#C9CFFF);font:700 14px 'Readex Pro';border-radius:999px;padding:3px 12px;margin-bottom:10px}
 section{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line)}
 .lead{color:var(--mute);margin:0 0 20px}
 /* spark machine */
 .machine{background:#1B1F45;border-radius:22px;padding:clamp(16px,3vw,28px);margin-top:-34px;box-shadow:0 20px 50px rgba(27,31,69,.28);position:relative}
 .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.reel{background:var(--sun2);border-radius:14px;height:138px;overflow:hidden;position:relative;border:3px solid var(--sun)}
+.reel{background:var(--sun2);border-radius:14px;height:138px;overflow:hidden;position:relative;border:3px solid #8E97E8}
 .reel small{position:absolute;top:8px;right:12px;font-weight:700;color:var(--mute);font-size:13px;z-index:1}
 .strip{position:absolute;inset:0;display:flex;flex-direction:column}
 .strip div{height:132px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 10px 6px;font:700 clamp(15px,2.4vw,20px)/1.3 'Readex Pro';color:var(--ink)}
 .spin .strip{animation:roll .12s linear infinite}
 @keyframes roll{from{transform:translateY(0)}to{transform:translateY(-132px)}}
 .spark{color:#fff;font:500 clamp(18px,2.8vw,23px)/1.5 'Readex Pro';margin:18px 4px 14px;min-height:2.4em}
-.spark b{color:var(--sun)}
+.spark b{color:var(--soft)}
 .mrow{display:flex;flex-wrap:wrap;gap:10px}
 button{font:700 17px 'Tajawal',sans-serif;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;padding:10px 18px;transition:transform .12s}
 button:active{transform:scale(.97)}
 button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid var(--coral);outline-offset:2px}
-.big{background:var(--sun);border-color:var(--sun);color:#1B1F45;font-size:19px;flex:1 1 200px}
+.big{background:var(--coral);border-color:var(--coral);color:#fff;font-size:19px;flex:1 1 200px}
 .ghost{background:transparent;border-color:#4A5190;color:#fff;flex:1 1 160px}
 /* form */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
@@ -61,7 +61,7 @@ textarea{min-height:84px;resize:vertical}
 .card .tool{color:var(--indigo);font-weight:700;font-size:15px;margin-bottom:10px}
 :root[data-theme=dark] .card .tool{color:#A9B6FF}
 .card pre{white-space:pre-wrap;font:16px/1.7 'Tajawal',sans-serif;background:var(--indigo2);border-radius:12px;padding:14px 16px;margin:0 0 12px}
-.card pre mark{background:var(--sun2);color:inherit;border-radius:4px;padding:0 3px}
+.card pre mark{background:light-dark(#FFE3DD,#4A2A30);color:inherit;border-radius:4px;padding:0 3px}
 .copy{min-height:44px;font-size:15px}
 .copy.done{background:var(--ok);border-color:var(--ok);color:#fff}
 /* scorecard */
@@ -69,7 +69,7 @@ textarea{min-height:84px;resize:vertical}
 .crit p{margin:0;font-weight:700}.crit small{display:block;color:var(--mute);font-weight:400}
 .dots{display:flex;gap:6px;direction:ltr}
 .dots button{flex:1;min-height:44px;padding:0;font-size:16px}
-.dots button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1B1F45}
+.dots button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
 .result{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;margin-top:24px;background:var(--panel);border-radius:18px;padding:20px;border:2px solid var(--line)}
 .gauge{position:relative;width:200px;height:120px}
 .gauge svg{width:200px;height:120px}
@@ -79,7 +79,7 @@ textarea{min-height:84px;resize:vertical}
 .tips li{margin-bottom:6px}
 /* pitch */
 .pitch{background:var(--indigo);color:#fff;border-radius:18px;padding:22px 24px;font:500 clamp(19px,3vw,24px)/1.6 'Readex Pro';margin:18px 0 12px}
-.pitch b{color:var(--sun)}
+.pitch b{color:var(--soft)}
 footer{padding:28px 0 48px;color:var(--mute);font-size:15px;text-align:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#1B1F45;color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;transition:transform .3s}
 .toast.show{transform:translateX(-50%)}
@@ -89,7 +89,6 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:15px;text-align:center}
 </head>
 <body>
 <header><div class="wrap">
-<span class="step">ورشة الذكاء الاصطناعي · ١ و٢ ديسمبر</span>
 <h1>مختبر أفكار مشاريع التخرج</h1>
 <p>دوّري آلة الشرارة، اختاري فكرتك، وخلي أدوات الذكاء الاصطناعي تقويها محطة محطة لين تطلعين بمشروع يرفع الراس.</p>
 </div></header>
