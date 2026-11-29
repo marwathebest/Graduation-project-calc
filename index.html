@@ -94,6 +94,31 @@ textarea{min-height:84px;resize:vertical}
 .idea button{margin-top:auto;align-self:flex-start;min-height:44px;font-size:15px}
 .warn{background:light-dark(#FFE3DD,#4A2A30);border-radius:12px;padding:12px 16px;font-weight:500}
 @media(max-width:640px){.ideas{grid-template-columns:1fr}}
+.qprog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:10px}
+.qprog span{display:block;height:100%;width:0;background:var(--coral);transition:width .3s}
+.cq{padding:14px 0;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:8px 18px;align-items:center}
+.cq p{margin:0;font-weight:700}.cq small{display:block;color:var(--mute);font-weight:400}
+.cq .pill{font-size:12px;font-weight:700;color:var(--coral);margin-left:6px}
+.yn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.yn button{min-height:44px;font-size:15px;padding:4px}
+.yn button[aria-pressed=true][data-v="1"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.yn button[aria-pressed=true][data-v="0.5"]{background:#E8A33C;border-color:#E8A33C;color:#1B1F45}
+.yn button[aria-pressed=true][data-v="0"]{background:var(--coral);border-color:var(--coral);color:#fff}
+.flagsT{font-size:20px;margin:22px 0 6px;color:var(--coral)}
+.flag{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;font-weight:500}
+.flag input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--coral)}
+.champ{grid-template-columns:160px minmax(0,1fr)}
+.trophy svg{width:150px;height:175px;transition:transform .4s}
+.trophy.win svg{animation:bounce .8s ease-out}
+@keyframes bounce{30%{transform:translateY(-14px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+.lvl{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px;margin-bottom:6px;color:#1B1F45;background:#C9CCE3}
+.pillars{display:grid;gap:8px;margin:12px 0}
+.pl{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:15px;font-weight:700}
+.pl .b{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.pl .b span{display:block;height:100%;background:var(--indigo);border-radius:6px;transition:width .4s}
+:root[data-theme=dark] .pl .b span{background:#8E97E8}
+@media(max-width:640px){.cq{grid-template-columns:1fr}.champ{grid-template-columns:1fr}.champ .tips,.champ .verdict{text-align:right}.champ .pillars{width:100%}}
+@media(prefers-reduced-motion:reduce){.trophy.win svg{animation:none}.qprog span,.pl .b span{transition:none}}
 footer{padding:28px 0 48px;color:var(--mute);font-size:15px;text-align:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#1B1F45;color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;transition:transform .3s}
 .toast.show{transform:translateX(-50%)}
@@ -105,7 +130,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:15px;text-align:center}
 <header><div class="wrap">
 <h1>مختبر أفكار مشاريع التخرج</h1>
 <p>دوّري آلة الشرارة، اختاري فكرتك، وخلي أدوات الذكاء الاصطناعي تقويها محطة محطة لين تطلعين بمشروع يرفع الراس.</p>
-<div class="paths"><a class="pathbtn" href="#machine">أدور فكرة</a><a class="pathbtn alt" href="#s3" id="tomeasure">عندي فكرة، أبي أقيسها</a></div>
+<div class="paths"><a class="pathbtn" href="#machine">أدور فكرة</a><a class="pathbtn alt" href="#s3" id="tomeasure">عندي فكرة: هل هي بطلة؟</a></div>
 </div></header>
 
 <div class="wrap">
@@ -149,14 +174,20 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:15px;text-align:center}
 </section>
 
 <section id="s3">
-<span class="step">المحطة ٣</span>
-<h2>قيّمي فكرتك بصراحة</h2>
-<p class="lead">عندك فكرة جاهزة؟ اكتبيها هنا وقيّميها من ١ إلى ٥. أقل نقطتين يطلع لك تحتهم وش تسوين عشان ترفعينهم.</p>
+<span class="step">المحطة ٣ · مقياس البطولة</span>
+<h2>فكرتك بطلة ولا لا؟</h2>
+<p class="lead">عشر أسئلة سريعة، جاوبي بصراحة. كل سؤال له وزن حسب أهميته عند لجان التحكيم، وفيه علامات حمراء تنزّل الدرجة مهما كانت.</p>
 <label for="idea3">فكرتك</label><input type="text" id="idea3" placeholder="اكتبي فكرتك بجملة" style="margin-bottom:8px">
-<div id="crits"></div>
-<div class="result">
-<div class="gauge"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="var(--line)" stroke-width="18" stroke-linecap="round"/><path id="arc" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="var(--sun)" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><div class="num" id="num">0</div></div>
-<div><p class="verdict" id="verdict"></p><ul class="tips" id="tips"></ul></div>
+<div class="qprog"><span id="qbar"></span></div><p class="mute" id="qcount" style="font-size:14px;margin:6px 0 0"></p>
+<div id="champQs"></div>
+<h3 class="flagsT">علامات حمراء</h3>
+<div id="flags"></div>
+<div class="result champ" id="champRes">
+<div class="trophy"><svg viewBox="0 0 120 140" aria-hidden="true"><path id="tcup" d="M30 10h60v28c0 22-13 38-30 38S30 60 30 38z" fill="#C9CCE3"/><path d="M30 18H14c0 18 8 28 18 30M90 18h16c0 18-8 28-18 30" fill="none" stroke="#9AA0C8" stroke-width="7" stroke-linecap="round"/><rect x="52" y="76" width="16" height="22" fill="#9AA0C8"/><rect x="34" y="98" width="52" height="14" rx="4" fill="#9AA0C8"/><rect x="26" y="112" width="68" height="16" rx="5" fill="#7A80AE"/><text x="60" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#1B1F45" id="tnum">0</text></svg></div>
+<div><span class="lvl" id="lvl"></span><p class="verdict" id="verdict"></p>
+<div class="pillars" id="pillars"></div>
+<ul class="tips" id="tips"></ul>
+<button type="button" class="copy" id="cChamp">انسخي نتيجتك للشات</button></div>
 </div>
 <article class="card" style="margin-top:18px"><h3>خذي رأي ثاني من الذكاء الاصطناعي</h3><p class="tool">في Claude أو ChatGPT</p><pre id="pEval"></pre><button type="button" class="copy" id="cEval">انسخي الطلب</button></article>
 </section>
@@ -215,7 +246,7 @@ DOM.all = {n:'كل المجالات', who:[], what:[], tech:[], ideas:[]};
 ['health','edu','hajj','finance','cyber','green'].forEach(k => { ['who','what','tech'].forEach(x => DOM.all[x].push(...DOM[k][x].slice(0, 4))); DOM.all.ideas.push(...DOM[k].ideas.slice(0, 2)); });
 const R = () => { const d = DOM[st.dom] || DOM.all; return [d.who, d.what, d.tech]; };
 const KEY = 'idealab-v1';
-let st = {track:'برمجة وتطوير ويب', who:'', field:'', prob:'', idea:'', name:'', alt:'', scores:[3,3,3,3,3,3], pick:[0,0,0], dom:'health'};
+let st = {track:'برمجة وتطوير ويب', who:'', field:'', prob:'', idea:'', name:'', alt:'', champ:[null,null,null,null,null,null,null,null,null,null], flags:[false,false,false], pick:[0,0,0], dom:'health'};
 try{ Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
 
@@ -257,24 +288,51 @@ function renderCards(){
   document.querySelectorAll('#cards .copy').forEach(b => b.onclick = () => copy($('#p' + b.dataset.k).textContent, b));
 }
 
-const CRIT = [
- ['المشكلة حقيقية', 'سألتي ناس من الفئة نفسها؟', 'اسألي ٥ أشخاص من الفئة عن المشكلة، وحطي كلامهم في التقرير والعرض.'],
- ['الحل جديد', 'فيه شي يميزك عن الموجود؟', 'استخدمي طلب «دوري على الحلول الموجودة» وطلّعي الناقص فيها، وخلي هذا ميزتك.'],
- ['ينفذ في وقت المشروع', 'يمديكم تسوونه في فصل؟', 'صغّري النسخة الأولى لـ ٣ ميزات قوية بدل ١٠ ناقصة.'],
- ['أثره واضح', 'تقدرين تقولين وش يتغير بالأرقام؟', 'حددي رقم واحد تقيسينه، مثل «يوفر ١٠ دقايق في الحجز».'],
- ['التقنية تخدم الفكرة', 'الذكاء الاصطناعي هنا ضروري ولا زينة؟', 'اسألي: لو شلنا التقنية، وش يخرب؟ إذا ولا شي، اختاري تقنية تحل جزء حقيقي.'],
- ['ينعرض بديمو حي', 'تقدرين توريه للجنة يشتغل؟', 'جهزي سيناريو دقيقتين يمشي فيه مستخدم من البداية للنهاية.']
+const CQ = [
+ {p:'المشكلة', w:3, q:'سألتي ٥ أشخاص أو أكثر من الفئة وأكدوا المشكلة؟', fix:'كلمي ٥ أشخاص من الفئة هالأسبوع، وسجلي كلامهم. هذا أقوى دليل في العرض.'},
+ {p:'المشكلة', w:2, q:'المشكلة تتكرر كثير أو تأثر على ناس كثير؟', fix:'دوري رقم أو إحصائية من مصدر موثوق توضح حجم المشكلة.'},
+ {p:'الحل', w:3, q:'فيه شي واضح يميزك عن الحلول الموجودة؟', fix:'استخدمي طلب «دوري على الحلول الموجودة» وخلي ميزتك هي الناقص فيها.'},
+ {p:'الحل', w:2, q:'التقنية جزء أساسي من الحل، مو زينة؟', fix:'اسألي: لو شلنا التقنية وش يخرب؟ إذا ولا شي، اختاري تقنية تحل جزء حقيقي.'},
+ {p:'الحل', w:2, q:'تقدرين تشرحين الفكرة بجملة يفهمها أي أحد؟', fix:'روحي للمحطة ٤ واكتبي جملة العرض، وجربيها على أحد من أهلك.'},
+ {p:'التنفيذ', w:3, q:'يمديكم تسوون نسخة شغالة في فصل واحد؟', fix:'صغّري النسخة الأولى لـ ٣ ميزات قوية بدل ١٠ ناقصة.'},
+ {p:'التنفيذ', w:2, q:'البيانات أو الأجهزة اللي تحتاجونها متوفرة لكم؟', fix:'استخدمي بيانات تجريبية أو مفتوحة، أو جهاز بديل أرخص للنسخة الأولى.'},
+ {p:'الأثر والعرض', w:2, q:'تقدرين تقيسين أثرها برقم؟', fix:'حددي رقم واحد، مثل «يوفر ١٠ دقايق» أو «يقلل الأخطاء ٣٠٪»، وقيسيه في التجربة.'},
+ {p:'الأثر والعرض', w:2, q:'تقدرين تسوين ديمو حي في دقيقتين؟', fix:'جهزي سيناريو دقيقتين يمشي فيه مستخدم من البداية للنهاية.'},
+ {p:'الأثر والعرض', w:2, q:'تخدم جهة حقيقية أو أولوية وطنية؟', fix:'اربطيها بجهة (مستشفى، جمعية، شركة) أو بهدف من رؤية ٢٠٣٠، واذكري المصدر.'}
 ];
-function renderCrits(){
-  $('#crits').innerHTML = CRIT.map((c, k) => '<div class="crit"><p>' + c[0] + '<small>' + c[1] + '</small></p><div class="dots" role="group" aria-label="' + c[0] + '">' + [1, 2, 3, 4, 5].map(n => '<button type="button" data-c="' + k + '" data-n="' + n + '" aria-pressed="' + (st.scores[k] === n) + '">' + n + '</button>').join('') + '</div></div>').join('');
-  document.querySelectorAll('.dots button').forEach(b => b.onclick = () => { st.scores[+b.dataset.c] = +b.dataset.n; save(); renderCrits(); score(); });
+const FLAGS = [
+ {t:'فيه تطبيق مشهور يسوي نفس الشي بالضبط', cap:60, fix:'غيّري الزاوية: فئة ما يخدمها التطبيق المشهور، أو ميزة ناقصة فيه.'},
+ {t:'الفكرة تتعامل مع بيانات حساسة (صحية، مالية) بدون خطة حماية', cap:60, fix:'أضيفي خطة حماية: صلاحيات، تشفير، وبيانات تجريبية بدل الحقيقية.'},
+ {t:'تحتاج أجهزة أو اشتراكات ما تقدرون عليها', cap:70, fix:'دوري بديل مجاني أو محاكاة للنسخة الأولى.'}
+];
+const LV = [[85,'فكرة بطلة','#FFC93C','#F2B705'],[70,'قريبة من البطولة','#D9DCE8','#B8BCD0'],[50,'واعدة','#E5A372','#C9824A'],[0,'تحتاج شغل','#C9CCE3','#C9CCE3']];
+function renderChamp(){
+  $('#champQs').innerHTML = CQ.map((c, k) => '<div class="cq"><p>' + (k + 1) + '. ' + c.q + '<small>' + c.p + ' <span class="pill">وزن ' + c.w + '</span></small></p><div class="yn" role="group" aria-label="' + c.q + '">' + [['1','نعم'],['0.5','نوعًا ما'],['0','لا']].map(([v, t]) => '<button type="button" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (st.champ[k] === +v) + '">' + t + '</button>').join('') + '</div></div>').join('');
+  document.querySelectorAll('.yn button').forEach(b => b.onclick = () => { st.champ[+b.dataset.k] = +b.dataset.v; save(); renderChamp(); score(); });
+  $('#flags').innerHTML = FLAGS.map((f, k) => '<label class="flag"><input type="checkbox" data-f="' + k + '"' + (st.flags[k] ? ' checked' : '') + '>' + f.t + '</label>').join('');
+  document.querySelectorAll('#flags input').forEach(i => i.onchange = () => { st.flags[+i.dataset.f] = i.checked; save(); score(); });
 }
+let lastLvl = '';
 function score(){
-  const tot = Math.round(st.scores.reduce((a, b) => a + b, 0) / 30 * 100);
-  $('#num').textContent = tot; $('#arc').setAttribute('stroke-dasharray', tot + ' 100');
-  $('#verdict').textContent = tot >= 85 ? 'فكرة ترفع الراس! جاهزة للمنافسة' : tot >= 65 ? 'فكرة قوية، تحتاج لمسات' : tot >= 45 ? 'فيها شي حلو، قويها قبل ما تعتمدينها' : 'ارجعي لآلة الشرارة أو المحطة ٢';
-  const low = st.scores.map((s, k) => [s, k]).sort((a, b) => a[0] - b[0]).slice(0, 2).filter(x => x[0] < 5);
-  $('#tips').innerHTML = low.length ? low.map(([, k]) => '<li><b>' + CRIT[k][0] + ':</b> ' + CRIT[k][2] + '</li>').join('') : '<li>كل المعايير كاملة. الحين وقت التنفيذ!</li>';
+  const done = st.champ.filter(x => x !== null).length;
+  $('#qbar').style.width = (done / CQ.length * 100) + '%';
+  $('#qcount').textContent = done < CQ.length ? 'جاوبتي ' + done + ' من ' + CQ.length : 'جاوبتي كل الأسئلة';
+  const max = CQ.reduce((a, c) => a + c.w, 0);
+  let tot = Math.round(CQ.reduce((a, c, k) => a + c.w * (st.champ[k] || 0), 0) / max * 100);
+  const caps = FLAGS.filter((f, k) => st.flags[k]);
+  caps.forEach(f => tot = Math.min(tot, f.cap));
+  const lv = LV.find(l => tot >= l[0]);
+  $('#tnum').textContent = tot; $('#tcup').setAttribute('fill', done ? lv[2] : '#C9CCE3');
+  $('#lvl').textContent = done ? lv[1] : 'جاوبي الأسئلة'; $('#lvl').style.background = done ? lv[2] : '#C9CCE3';
+  $('#verdict').textContent = !done ? 'المقياس يمتلي مع كل إجابة' : tot >= 85 ? 'فكرتك جاهزة تنافس وترفع اسم الكلية' : tot >= 70 ? 'قريبة جدًا، صلحي النقاط تحت وتصير بطلة' : tot >= 50 ? 'فيها شي حلو، تحتاج تقوية قبل ما تعتمدينها' : 'ارجعي لآلة الشرارة أو الأفكار الجاهزة، أو قوي الأساس';
+  const P = [...new Set(CQ.map(c => c.p))];
+  $('#pillars').innerHTML = P.map(p => { const qs = CQ.map((c, k) => [c, k]).filter(([c]) => c.p === p); const m = qs.reduce((a, [c]) => a + c.w, 0); const g = qs.reduce((a, [c, k]) => a + c.w * (st.champ[k] || 0), 0); const pc = Math.round(g / m * 100); return '<div class="pl"><span>' + p + '</span><div class="b"><span style="width:' + pc + '%"></span></div><span>' + pc + '٪</span></div>'; }).join('');
+  const weak = CQ.map((c, k) => [c, k]).filter(([, k]) => st.champ[k] !== null && st.champ[k] < 1).sort((a, b) => b[0].w * (1 - st.champ[b[1]]) - a[0].w * (1 - st.champ[a[1]])).slice(0, 3);
+  const items = FLAGS.filter((f, k) => st.flags[k]).map(f => '<li><b>علامة حمراء:</b> ' + f.fix + '</li>').concat(weak.map(([c]) => '<li><b>' + c.p + ':</b> ' + c.fix + '</li>'));
+  $('#tips').innerHTML = done ? (items.length ? items.join('') : '<li>ما فيه نقاط ضعف. الحين وقت التنفيذ!</li>') : '';
+  const tr = document.querySelector('.trophy');
+  if(done === CQ.length && tot >= 85 && lastLvl !== 'win'){ tr.classList.remove('win'); void tr.offsetWidth; tr.classList.add('win'); lastLvl = 'win'; } else if(tot < 85) lastLvl = '';
+  st.lastScore = done ? tot + ' (' + lv[1] + ')' : '';
 }
 function pitch(){
   const n = v('name') || 'مشروعنا', who = v('who') || 'الفئة', idea = v('idea') || 'فكرتك', alt = v('alt') || 'الطريقة الحالية';
@@ -301,7 +359,7 @@ function render(){ renderCards(); pitch(); renderEval(); }
 let tt;
 function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), 1800); }
 async function copy(text, btn){
-  try{ await navigator.clipboard.writeText(text); btn.classList.add('done'); btn.textContent = 'انتسخ!'; setTimeout(() => { btn.classList.remove('done'); btn.textContent = btn.id === 'cpitch' ? 'انسخي الجملة' : 'انسخي الطلب'; }, 1500); }
+  try{ await navigator.clipboard.writeText(text); btn.classList.add('done'); btn.textContent = 'انتسخ!'; setTimeout(() => { btn.classList.remove('done'); btn.textContent = btn.id === 'cpitch' ? 'انسخي الجملة' : btn.id === 'cChamp' ? 'انسخي نتيجتك للشات' : 'انسخي الطلب'; }, 1500); }
   catch(e){ toast('حددي النص وانسخيه بيدك'); }
 }
 ['who', 'field', 'prob', 'idea', 'name', 'alt'].forEach(k => { const el = $('#' + k); el.value = st[k]; el.addEventListener('input', () => { st[k] = el.value; save(); syncInputs(); render(); }); });
@@ -313,7 +371,10 @@ $('#cpitch').onclick = () => copy($('#pitch').textContent, $('#cpitch'));
 if(!DOM[st.dom]) st.dom = 'health';
 renderDomains(); renderIdeas(); fillReels(); st.pick = st.pick.map((k, r) => k < R()[r].length ? k : 0); st.pick.forEach((k, r) => setReel(r, k));
 addEventListener('resize', () => st.pick.forEach((k, r) => setReel(r, k)));
-renderCrits(); score(); render();
+if(!Array.isArray(st.champ) || st.champ.length !== 10) st.champ = Array(10).fill(null);
+if(!Array.isArray(st.flags) || st.flags.length !== 3) st.flags = [false, false, false];
+renderChamp(); score(); render();
+$('#cChamp').onclick = () => copy('فكرتي: ' + (v('idea') || 'بدون اسم') + ' · مقياس البطولة: ' + (st.lastScore || 'ما جاوبت'), $('#cChamp'));
 }
 </script>
 </body>
